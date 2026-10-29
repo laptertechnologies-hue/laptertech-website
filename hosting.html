@@ -1208,14 +1208,16 @@
                     <li><a href="index.html#home">Home</a></li>
                     <li><a href="index.html#services">Services</a></li>
                     <li><a href="hosting.html" style="color: var(--hosting-green); font-weight: 600;">Hosting</a></li>
+                    <li><a href="https://cloud.laptertech.store" target="_blank" style="color: #6366f1; font-weight: 700;"><i class="fas fa-cloud"></i> Lapter Cloud</a></li>
+                    <li><a href="https://pg.laptertech.store" target="_blank" style="color: #10b981; font-weight: 600;"><i class="fas fa-database"></i> Postgres DB</a></li>
                     <li><a href="index.html#projects">Projects</a></li>
                     <li><a href="index.html#blog">Resources</a></li>
                 </ul>
             </nav>
             
             <div class="nav-buttons">
-                <a href="#login" class="nav-link-login desktop-only">Login</a>
-                <a href="#signup" class="nav-link-signup desktop-only">Sign Up</a>
+                <a href="https://cloud.laptertech.store/login" target="_blank" class="nav-link-login desktop-only">Cloud Login</a>
+                <a href="https://cloud.laptertech.store/register" target="_blank" class="nav-link-signup desktop-only">Sign Up</a>
                 <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
                     <i class="fas fa-moon"></i>
                 </button>
@@ -1237,13 +1239,15 @@
             <li><a href="index.html#home" class="mobile-nav-link">Home</a></li>
             <li><a href="index.html#services" class="mobile-nav-link">Services</a></li>
             <li><a href="hosting.html" class="mobile-nav-link" style="color: var(--hosting-green);">Hosting</a></li>
+            <li><a href="https://cloud.laptertech.store" target="_blank" class="mobile-nav-link" style="color: #6366f1; font-weight: 700;">☁️ Lapter Cloud (GitHub Deploy)</a></li>
+            <li><a href="https://pg.laptertech.store" target="_blank" class="mobile-nav-link" style="color: #10b981; font-weight: 600;">🐘 PostgreSQL Cloud (pgAdmin 4)</a></li>
             <li><a href="index.html#process" class="mobile-nav-link">Our Process</a></li>
             <li><a href="index.html#technology" class="mobile-nav-link">Tech Stack</a></li>
             <li><a href="index.html#projects" class="mobile-nav-link">Projects</a></li>
             <li><a href="index.html#team" class="mobile-nav-link">Team</a></li>
             <li><a href="index.html#blog" class="mobile-nav-link">Resources</a></li>
-            <li style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 15px;"><a href="#login" class="mobile-nav-link nav-link-login" style="display: block; text-align: center; margin-bottom: 10px;">Login</a></li>
-            <li><a href="#signup" class="mobile-nav-link nav-link-signup" style="display: block; text-align: center;">Sign Up</a></li>
+            <li style="margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 15px;"><a href="https://cloud.laptertech.store/login" target="_blank" class="mobile-nav-link nav-link-login" style="display: block; text-align: center; margin-bottom: 10px;">Cloud Console Login</a></li>
+            <li><a href="https://cloud.laptertech.store/register" target="_blank" class="mobile-nav-link nav-link-signup" style="display: block; text-align: center;">Create Cloud Account</a></li>
         </ul>
     </div>
 
@@ -1258,7 +1262,7 @@
                 <p class="hero-desc">99.9% uptime guarantee, lightning-fast SSD storage, free SSL certificates, and 24/7 expert support. Powered by LAPTER TECHNOLOGIES.</p>
                 <div class="hero-btns">
                     <a href="#hosting" class="btn btn-teal"><i class="fas fa-rocket"></i> View Hosting Plans</a>
-                    <button class="btn btn-watch" id="openAccountModalHero"><i class="fas fa-user-plus"></i> Create Account</button>
+                    <a href="https://cloud.laptertech.store" target="_blank" class="btn btn-watch"><i class="fas fa-cloud-upload-alt"></i> Launch Lapter Cloud</a>
                 </div>
             </div>
         </div>
@@ -1375,19 +1379,44 @@
                     </button>
                 </div>
 
+                <!-- Lapter Cloud GitHub PaaS Plan -->
+                <div class="pricing-card" style="border: 2px solid #6366f1; position: relative;">
+                    <div style="position: absolute; top: -12px; right: 20px; background: #6366f1; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">GitHub Auto-Deploy</div>
+                    <div class="pricing-header">
+                        <div class="pricing-name" style="color: #6366f1;">Lapter Cloud PaaS</div>
+                        <div class="pricing-save">Deploy Apps Directly from GitHub</div>
+                    </div>
+                    
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check" style="color: #6366f1;"></i> Automatic GitHub Push-to-Deploy</li>
+                        <li><i class="fas fa-check" style="color: #6366f1;"></i> Node.js, Next.js, Python, PHP &amp; Docker</li>
+                        <li><i class="fas fa-check" style="color: #6366f1;"></i> Isolated Team Workspace &amp; Live Logs</li>
+                        <li><i class="fas fa-check" style="color: #6366f1;"></i> Free Custom Domains &amp; Auto SSL</li>
+                        <li><i class="fas fa-check" style="color: #6366f1;"></i> Built-in PostgreSQL &amp; Redis Support</li>
+                        <li><i class="fas fa-check" style="color: #6366f1;"></i> 1-Click Rollbacks &amp; Zero Downtime</li>
+                    </ul>
+                    
+                    <a href="https://cloud.laptertech.store/register" target="_blank" rel="noopener noreferrer" class="btn" style="width: 100%; display: block; margin-bottom: 8px; font-weight: 600; background: linear-gradient(135deg, #6366f1, #4f46e5);">
+                        <i class="fab fa-github" style="margin-right: 6px;"></i> Create Cloud Account
+                    </a>
+                    <a href="https://cloud.laptertech.store" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%; display: block; text-align: center; padding: 10px; font-size: 0.85rem; border-radius: 8px; border-color: #6366f1; color: #6366f1;">
+                        <i class="fas fa-cloud" style="margin-right: 6px;"></i> Open Lapter Cloud
+                    </a>
+                </div>
+
                 <!-- Managed PostgreSQL Cloud Database Plan -->
                 <div class="pricing-card" style="border: 2px solid #10b981; position: relative;">
                     <div style="position: absolute; top: -12px; right: 20px; background: #10b981; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Cloud Database</div>
                     <div class="pricing-header">
                         <div class="pricing-name" style="color: #10b981;">PostgreSQL Cloud DB</div>
-                        <div class="pricing-save">Dedicated PostgreSQL 18 &amp; Web UI</div>
+                        <div class="pricing-save">Dedicated PostgreSQL 18 &amp; pgAdmin 4</div>
                     </div>
                     
                     <ul class="pricing-features">
                         <li><i class="fas fa-check" style="color: #10b981;"></i> Dedicated PostgreSQL 18 Database</li>
                         <li><i class="fas fa-check" style="color: #10b981;"></i> Isolated User Role &amp; Secure Schema</li>
-                        <li><i class="fas fa-check" style="color: #10b981;"></i> Realtime Web Management UI (pgweb)</li>
-                        <li><i class="fas fa-check" style="color: #10b981;"></i> Direct Connection String + SSL Ready</li>
+                        <li><i class="fas fa-check" style="color: #10b981;"></i> Full pgAdmin 4 &amp; Supabase Studio UI</li>
+                        <li><i class="fas fa-check" style="color: #10b981;"></i> Direct Connection String + TLS 1.3 SSL</li>
                         <li><i class="fas fa-check" style="color: #10b981;"></i> Next.js, Node.js, Prisma, Python Ready</li>
                         <li><i class="fas fa-check" style="color: #10b981;"></i> High-Speed NVMe SSD &amp; 99.9% Uptime</li>
                     </ul>
@@ -1395,8 +1424,11 @@
                     <button class="btn btn-teal select-plan" data-plan="database" style="width: 100%; margin-bottom: 8px; font-weight: 600;">
                         <i class="fas fa-bolt" style="margin-right: 6px;"></i> Deploy Database
                     </button>
+                    <a href="https://pg.laptertech.store" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%; display: block; text-align: center; padding: 10px; font-size: 0.85rem; border-radius: 8px; margin-bottom: 6px;">
+                        <i class="fas fa-database" style="margin-right: 6px;"></i> Launch pgAdmin 4
+                    </a>
                     <a href="https://db.laptertech.store" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width: 100%; display: block; text-align: center; padding: 10px; font-size: 0.85rem; border-radius: 8px;">
-                        <i class="fas fa-table" style="margin-right: 6px;"></i> Launch Web Manager
+                        <i class="fas fa-table" style="margin-right: 6px;"></i> Launch Supabase Studio
                     </a>
                 </div>
             </div>
