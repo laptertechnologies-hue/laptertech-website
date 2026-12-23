@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us | LAPTER TECHNOLOGIES</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     
     <meta name="description" content="Get in touch with LAPTER TECHNOLOGIES for custom software development, networking, camera installation, and technology solutions.">
     
@@ -120,17 +122,35 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px;
+            gap: 20px;
+            padding: 14px 20px;
         }
         
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
+            flex-shrink: 0;
             text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        [data-theme="dark"] .logo-img,
+        .footer-logo-img {
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-logo-img {
+            height: 44px;
+            width: auto;
+            display: block;
+            object-fit: contain;
         }
         
         .logo-icon {
@@ -147,16 +167,20 @@
         
         .nav-links {
             display: flex;
-            gap: 30px;
+            align-items: center;
+            gap: 22px;
             list-style: none;
+            flex-wrap: nowrap;
         }
         
         .nav-links a {
             text-decoration: none;
             color: var(--dark-color);
             font-weight: 500;
+            font-size: 0.94rem;
             transition: var(--transition);
             position: relative;
+            white-space: nowrap;
         }
         
         .nav-links a::after {
@@ -738,9 +762,8 @@
     <!-- Header -->
     <header class="header">
         <div class="container nav-container">
-            <a href="index.html" class="logo">
-                <div class="logo-icon">LT</div>
-                LAPTER TECHNOLOGIES
+            <a href="index.html" class="logo" aria-label="Lapter Technologies Home">
+                <img src="lapter-logo.png" alt="Lapter Technologies" class="logo-img">
             </a>
             
             <nav class="desktop-nav">
@@ -828,15 +851,14 @@
                     <p>Fill in the form below and we'll get back to you as soon as possible.</p>
                     
                     <!-- FORM SUBMITS TO EMAIL VIA FORMSUBMIT.CO -->
-                    <form id="contactForm" action="https://formsubmit.co/laptertechnologies@gmail.com" method="POST">
+                    <form id="contactForm" action="https://formsubmit.co/84561253b0208cfa5a295d9bee25ff9d" method="POST" novalidate>
                         <!-- FormSubmit.co Configuration -->
-                        <input type="hidden" name="_captcha" value="false">
                         <input type="hidden" name="_template" value="table">
                         <input type="hidden" name="_subject" value="New Inquiry from LAPTER TECHNOLOGIES Website">
-                        <input type="hidden" name="_next" value="thank-you.html">
+                        <input type="hidden" name="_next" value="https://laptertech.store/thank-you.html">
                         
-                        <!-- Prevent spam (optional but recommended) -->
-                        <input type="text" name="_honey" style="display:none">
+                        <!-- Spam protection honeypot -->
+                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true">
                         
                         <div class="form-row">
                             <div class="form-group">
@@ -1012,8 +1034,7 @@
             <div class="footer-content">
                 <div>
                     <div class="footer-logo">
-                        <div class="logo-icon">LT</div>
-                        LAPTER TECHNOLOGIES
+                        <img src="lapter-logo.png" alt="Lapter Technologies" class="footer-logo-img">
                     </div>
                     <p>Engineering the Future of Technology through innovative software solutions and digital transformation.</p>
                     <div class="social-links">
@@ -1106,7 +1127,7 @@
             });
         });
         
-        // Form Submission Handling
+        // Form Submission Handling (AJAX with real error verification + honeypot)
         const contactForm = document.getElementById('contactForm');
         const submitBtn = document.getElementById('submitBtn');
         const btnText = submitBtn.querySelector('.btn-text');
@@ -1114,32 +1135,66 @@
         const successMsg = document.getElementById('successMessage');
         const errorMsg = document.getElementById('errorMessage');
         
-        contactForm.addEventListener('submit', function(e) {
-            // Show loading state
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const honey = this.querySelector('input[name="_honey"]')?.value || '';
+            if (honey) return;
+
+            const name = (document.getElementById('fullName')?.value || '').trim();
+            const email = (document.getElementById('email')?.value || '').trim();
+            const phone = (document.getElementById('phone')?.value || '').trim();
+            const subject = (document.getElementById('subject')?.value || '').trim();
+            const message = (document.getElementById('message')?.value || '').trim();
+            const budget = document.getElementById('budget')?.value || '';
+            const services = Array.from(this.querySelectorAll('input[name="services[]"]:checked')).map(cb => cb.value);
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            successMsg.classList.remove('show');
+            errorMsg.classList.remove('show');
+
+            if (name.length < 2 || !emailRegex.test(email) || message.length < 10) {
+                errorMsg.innerHTML = '<i class="fas fa-exclamation-circle" style="margin-right: 10px;"></i><strong>Please check your details:</strong> Enter your full name, a valid email address, and a message (at least 10 characters).';
+                errorMsg.classList.add('show');
+                return;
+            }
+
             btnText.classList.add('hidden');
             spinner.classList.add('show');
             submitBtn.disabled = true;
-            
-            // Hide previous messages
-            successMsg.classList.remove('show');
-            errorMsg.classList.remove('show');
-            
-            // The form will submit to FormSubmit.co
-            // The success/failure will be handled by the redirect
-            // But we'll show a loading state until the page redirects
-            
-            // If the form doesn't redirect (e.g., network error), show error after timeout
-            setTimeout(() => {
-                if (!successMsg.classList.contains('show') && !errorMsg.classList.contains('show')) {
-                    // Check if the page is still here (not redirected)
-                    btnText.classList.remove('hidden');
-                    spinner.classList.remove('show');
-                    submitBtn.disabled = false;
-                    
-                    // If we're still on the page after 8 seconds, something went wrong
-                    errorMsg.classList.add('show');
+
+            try {
+                const res = await fetch("https://formsubmit.co/ajax/84561253b0208cfa5a295d9bee25ff9d", {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: subject ? `New Inquiry: ${subject}` : "New Inquiry from LAPTER TECHNOLOGIES Website",
+                        _template: "table",
+                        name: name,
+                        email: email,
+                        phone: phone || 'Not provided',
+                        services: services.length ? services.join(', ') : 'Not specified',
+                        budget: budget || 'Not specified',
+                        subject: subject || 'General Inquiry',
+                        message: message
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || (data.success !== true && data.success !== 'true')) {
+                    throw new Error(data.message || 'Submission failed');
                 }
-            }, 8000);
+                successMsg.classList.add('show');
+                contactForm.reset();
+            } catch (err) {
+                errorMsg.innerHTML = '<i class="fas fa-exclamation-circle" style="margin-right: 10px;"></i><strong>Oops!</strong> Something went wrong sending your message. Please try again or email us directly at <strong>info@laptertech.store</strong>.';
+                errorMsg.classList.add('show');
+            } finally {
+                btnText.classList.remove('hidden');
+                spinner.classList.remove('show');
+                submitBtn.disabled = false;
+            }
         });
         
         // If the page loads with a success parameter from FormSubmit

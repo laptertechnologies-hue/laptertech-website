@@ -11,7 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="LapterTech">
-    <link rel="apple-touch-icon" href="icon-192.jpg">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     
     <!-- Meta Tags -->
     <meta name="description" content="Lapter Technologies Premium Web Hosting: 99.9% uptime, lightning-fast SSD storage, free SSL certificates, and 24/7 expert support.">
@@ -175,17 +176,35 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px;
+            gap: 20px;
+            padding: 14px 20px;
         }
         
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
+            flex-shrink: 0;
             text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        [data-theme="dark"] .logo-img,
+        .footer-logo-img {
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-logo-img {
+            height: 44px;
+            width: auto;
+            display: block;
+            object-fit: contain;
         }
         
         .logo-icon {
@@ -202,16 +221,23 @@
         
         .nav-links {
             display: flex;
-            gap: 25px;
+            align-items: center;
+            gap: 20px;
             list-style: none;
+            flex-wrap: nowrap;
         }
         
         .nav-links a {
             text-decoration: none;
             color: var(--dark-color);
             font-weight: 500;
+            font-size: 0.93rem;
             transition: var(--transition);
             position: relative;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
         
         .nav-links a::after {
@@ -1198,9 +1224,8 @@
     <!-- Header -->
     <header class="header">
         <div class="container nav-container">
-            <a href="index.html" class="logo">
-                <div class="logo-icon">LT</div>
-                LAPTER TECHNOLOGIES
+            <a href="index.html" class="logo" aria-label="Lapter Technologies Home">
+                <img src="lapter-logo.png" alt="Lapter Technologies" class="logo-img">
             </a>
             
             <nav class="desktop-nav">
@@ -1701,8 +1726,7 @@
             <div class="footer-content">
                 <div>
                     <div class="footer-logo">
-                        <div class="logo-icon">LT</div>
-                        LAPTER TECHNOLOGIES
+                        <img src="lapter-logo.png" alt="Lapter Technologies" class="footer-logo-img">
                     </div>
                     <p>Premium web hosting with enterprise-grade security, 99.9% uptime guarantee, and 24/7 expert support.</p>
                     <div class="social-links">
@@ -1743,7 +1767,7 @@
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; 2024 LAPTER TECHNOLOGIES. All rights reserved. | 
+                <p>&copy; 2026 LAPTER TECHNOLOGIES. All rights reserved. | 
                     <a href="#" style="color: rgba(255, 255, 255, 0.7);">Privacy Policy</a> | 
                     <a href="#" style="color: rgba(255, 255, 255, 0.7);">Terms of Service</a>
                 </p>
@@ -1755,27 +1779,31 @@
     <div class="account-modal" id="accountModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Create Hosting Account</h3>
+                <h3>Request Hosting / Database Account</h3>
                 <button class="modal-close" id="closeAccountModal">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
             
             <div class="modal-body">
+                <div style="background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.25); border-radius: 8px; padding: 11px 14px; font-size: 0.8rem; color: #1e40af; margin-bottom: 16px;">
+                    <i class="fas fa-shield-halved" style="margin-right: 6px;"></i> <strong>Security Notice:</strong> Every account request is reviewed and approved by the Lapter Technologies administrator before server resources or credentials are issued.
+                </div>
                 <form id="accountForm">
+                    <input type="text" id="accountHoney" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true">
                     <div class="form-group">
                         <label for="fullName">Full Name</label>
-                        <input type="text" id="fullName" placeholder="John Doe" required>
+                        <input type="text" id="fullName" placeholder="John Doe" required minlength="2" maxlength="120">
                     </div>
                     
                     <div class="form-group">
                         <label for="accountEmail">Email Address</label>
-                        <input type="email" id="accountEmail" placeholder="john@example.com" required>
+                        <input type="email" id="accountEmail" placeholder="john@example.com" required maxlength="180">
                     </div>
                     
                     <div class="form-group">
-                        <label for="accountPassword">Password</label>
-                        <input type="password" id="accountPassword" placeholder="Minimum 8 characters" required minlength="8">
+                        <label for="accountPhone">Phone / WhatsApp (Optional)</label>
+                        <input type="tel" id="accountPhone" placeholder="+256 7XX XXX XXX" maxlength="32">
                     </div>
                     
                     <div class="form-group">
@@ -1791,11 +1819,11 @@
                     <div class="form-group" id="databaseHostingFields" style="display: block; margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
                         <div style="margin-bottom: 12px;">
                             <label for="dbProjectName">Database / Project Name (Optional)</label>
-                            <input type="text" id="dbProjectName" placeholder="e.g. ecommerce_db or app_db" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.05); color: inherit;">
-                            <small style="color: #94a3b8; font-size: 0.75rem; display: block; margin-top: 4px;">Alphanumeric and underscores only. Defaults to your username if left blank.</small>
+                            <input type="text" id="dbProjectName" placeholder="e.g. ecommerce_db or app_db" maxlength="48" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.05); color: inherit;">
+                            <small style="color: #94a3b8; font-size: 0.75rem; display: block; margin-top: 4px;">Letters, numbers, and underscores only. Assigned upon administrator approval.</small>
                         </div>
                         <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 12px; font-size: 0.8rem; color: #10b981;">
-                            <i class="fas fa-database" style="margin-right: 6px;"></i> An isolated PostgreSQL 18 database, user role, direct connection string, and Web UI login details will be instantly provisioned and emailed to you.
+                            <i class="fas fa-database" style="margin-right: 6px;"></i> Once approved by our admin, your isolated PostgreSQL 18 database, strong random credentials, and connection string will be generated securely.
                         </div>
                     </div>
 
@@ -1826,7 +1854,7 @@
                     </div>
                     
                     <button type="submit" class="btn btn-green" style="width: 100%; margin-top: 20px;">
-                        <i class="fas fa-rocket"></i> Create Account &amp; Deploy
+                        <i class="fas fa-paper-plane"></i> Submit Request for Approval
                     </button>
                 </form>
             </div>
@@ -1930,7 +1958,7 @@
                             </div>
                         </a>
 
-                        <a href="http://mail.laptertech.store/webmail/" class="portal-link" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 12px 15px; border-radius: 10px; color: inherit; text-decoration: none; text-align: left; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.06)'; this.style.borderColor='rgba(37, 99, 235, 0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.03)'; this.style.borderColor='rgba(255,255,255,0.05)'">
+                        <a href="https://webmail.laptertech.store" class="portal-link" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 15px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 12px 15px; border-radius: 10px; color: inherit; text-decoration: none; text-align: left; transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.06)'; this.style.borderColor='rgba(37, 99, 235, 0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.03)'; this.style.borderColor='rgba(255,255,255,0.05)'">
                             <div style="width: 36px; height: 36px; background: rgba(59, 130, 246, 0.1); color: #3b82f6; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
                                 <i class="fas fa-envelope"></i>
                             </div>
@@ -2061,8 +2089,18 @@
             });
         });
         
-        // Success Modal Generator
-        function showSuccessModal(data, fullName, email) {
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[ch]);
+        }
+
+        // Pending Approval Confirmation Modal Generator (XSS-safe)
+        function showSuccessModal(data, fullName, email, planLabel) {
             const existing = document.getElementById('successDetailsModal');
             if (existing) existing.remove();
 
@@ -2074,7 +2112,8 @@
                 left: 0;
                 width: 100%;
                 height: 100%;
-                background: rgba(15, 23, 42, 0.96);
+                background: rgba(15, 23, 42, 0.94);
+                backdrop-filter: blur(6px);
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -2083,143 +2122,71 @@
                 font-family: 'Inter', sans-serif;
             `;
 
-            if (data.serviceType === 'database') {
-                overlay.innerHTML = `
-                    <div style="background: #1e293b; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; width: 100%; max-width: 600px; padding: 30px; color: #f8fafc; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); max-height: 90vh; overflow-y: auto;">
-                        <div style="text-align: center; margin-bottom: 20px;">
-                            <div style="width: 54px; height: 54px; background: rgba(16, 185, 129, 0.12); color: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; margin: 0 auto 10px auto;">
-                                <i class="fas fa-database"></i>
-                            </div>
-                            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; color: #f8fafc;">PostgreSQL Database Active!</h3>
-                            <p style="color: #94a3b8; font-size: 0.85rem;">Welcome aboard, ${fullName}! Your cloud database and user have been provisioned.</p>
-                        </div>
+            const safeName = escapeHtml(fullName);
+            const safeEmail = escapeHtml(email);
+            const safePlan = escapeHtml(data.plan || planLabel || 'Cloud Service');
+            const safeRef = escapeHtml(data.requestId || 'PENDING');
 
-                        <div style="display: grid; gap: 14px; margin-bottom: 25px; text-align: left;">
-                            <!-- Direct Credentials -->
-                            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 14px; border-radius: 10px;">
-                                <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; color: #10b981; margin-bottom: 8px;"><i class="fas fa-key" style="margin-right: 6px;"></i> Step 1: Database Connection Parameters</h4>
-                                <table style="width: 100%; font-size: 0.82rem; border-collapse: collapse; color: #e2e8f0;">
-                                    <tr><td style="padding: 4px 0; color: #94a3b8; width: 120px;">Host:</td><td style="font-family: monospace; font-weight: 600; color: #38bdf8;">${data.host || '162.35.98.198'}</td></tr>
-                                    <tr><td style="padding: 4px 0; color: #94a3b8;">Port:</td><td style="font-family: monospace; font-weight: 600;">${data.port || 5432}</td></tr>
-                                    <tr><td style="padding: 4px 0; color: #94a3b8;">Database Name:</td><td style="font-family: monospace; font-weight: 600; color: #38bdf8;">${data.dbName}</td></tr>
-                                    <tr><td style="padding: 4px 0; color: #94a3b8;">User Role:</td><td style="font-family: monospace; font-weight: 600; color: #38bdf8;">${data.dbUser}</td></tr>
-                                    <tr><td style="padding: 4px 0; color: #94a3b8;">Password:</td><td style="font-family: monospace; color: #f43f5e; font-weight: 600;">${data.password}</td></tr>
-                                </table>
-                            </div>
-
-                            <!-- Connection String -->
-                            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 14px; border-radius: 10px;">
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                                    <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; color: #10b981; margin: 0;"><i class="fas fa-link" style="margin-right: 6px;"></i> Step 2: Instant Connection URI</h4>
-                                    <button onclick="navigator.clipboard.writeText('${data.connectionString}'); this.innerText='Copied!';" style="background: #10b981; border: none; color: white; padding: 4px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer;">
-                                        <i class="fas fa-copy"></i> Copy URI
-                                    </button>
-                                </div>
-                                <div style="background: #0f172a; border: 1px solid #334155; padding: 10px 12px; border-radius: 8px; font-family: monospace; font-size: 0.78rem; color: #38bdf8; word-break: break-all; line-height: 1.4;">
-                                    ${data.connectionString}
-                                </div>
-                            </div>
-
-                            <!-- Web Dashboard (pgweb) -->
-                            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); padding: 14px; border-radius: 10px;">
-                                <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; color: #10b981; margin-bottom: 8px;"><i class="fas fa-table" style="margin-right: 6px;"></i> Step 3: Web Database Dashboard</h4>
-                                <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 10px;">Explore tables and run SQL queries in your browser at <a href="https://db.laptertech.store" target="_blank" style="color: #38bdf8; text-decoration: underline;">db.laptertech.store</a>.</p>
-                                <a href="https://db.laptertech.store" target="_blank" rel="noopener noreferrer" class="btn" style="background: linear-gradient(135deg, #008099, #0b2149); color: white; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; font-size: 0.82rem; border-radius: 6px; text-decoration: none; font-weight: 600;">
-                                    <i class="fas fa-external-link-alt"></i> Open Database Dashboard
-                                </a>
-                            </div>
-
-                            <!-- Email Notification Banner -->
-                            <div style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 8px; padding: 10px 14px; font-size: 0.78rem; color: #93c5fd;">
-                                <i class="fas fa-envelope" style="margin-right: 6px;"></i> A copy of these credentials and framework connection code (.env, Prisma, Node.js) has been emailed to <strong>${email}</strong>.
-                            </div>
-                        </div>
-
-                        <button onclick="document.getElementById('successDetailsModal').remove()" class="btn" style="background: linear-gradient(135deg, #10b981, #059669); padding: 12px 24px; font-size: 0.9rem; width: 100%; border-radius: 8px; font-weight: 600;">
-                            <i class="fas fa-check" style="margin-right: 6px;"></i> I have saved my database credentials
-                        </button>
+            overlay.innerHTML = `
+                <div style="background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; width: 100%; max-width: 520px; padding: 30px; color: #f8fafc; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); text-align: center;">
+                    <div style="width: 58px; height: 58px; background: rgba(16, 185, 129, 0.14); color: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; margin: 0 auto 14px auto;">
+                        <i class="fas fa-shield-halved"></i>
                     </div>
-                `;
-            } else {
-                // Web Hosting & Email Only
-                overlay.innerHTML = `
-                    <div style="background: #1e293b; border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; width: 100%; max-width: 580px; padding: 30px; color: #f8fafc; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); max-height: 90vh; overflow-y: auto;">
-                        <div style="text-align: center; margin-bottom: 20px;">
-                            <div style="width: 50px; height: 50px; background: rgba(16, 185, 129, 0.1); color: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 10px auto;">
-                                <i class="fas fa-circle-check"></i>
-                            </div>
-                            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 4px;">Account Active & Provisioned!</h3>
-                            <p style="color: #94a3b8; font-size: 0.85rem;">Welcome aboard, ${fullName}! Your server space is ready.</p>
+                    <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.45rem; font-weight: 700; margin-bottom: 8px; color: #f8fafc;">Request Submitted for Approval</h3>
+                    <p style="color: #94a3b8; font-size: 0.88rem; line-height: 1.6; margin-bottom: 20px;">
+                        Thank you, <strong style="color:#f8fafc;">${safeName}</strong>. Your request has been sent to the Lapter Technologies administrator for security review and approval.
+                    </p>
+                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 14px; text-align: left; font-size: 0.84rem; margin-bottom: 20px;">
+                        <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+                            <span style="color:#94a3b8;">Reference ID</span>
+                            <span style="font-family:monospace; color:#38bdf8; font-weight:600;">${safeRef}</span>
                         </div>
-
-                        <div style="display: grid; gap: 15px; margin-bottom: 25px; text-align: left;">
-                            <!-- Step 1 -->
-                            <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 14px; border-radius: 8px;">
-                                <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; color: #3b82f6; margin-bottom: 6px;"><i class="fas fa-network-wired"></i> Step 1: Connect your Domain</h4>
-                                <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 8px;">Update your domain nameservers or add these DNS A records at your registrar (e.g. GoDaddy):</p>
-                                <div style="background: #0f172a; padding: 8px 12px; border-radius: 6px; font-family: monospace; font-size: 0.75rem; color: #38bdf8; line-height: 1.4;">
-                                    A Record &nbsp;&nbsp; @ &nbsp;&nbsp; [Contact us for server IP]<br>
-                                    CNAME &nbsp;&nbsp;&nbsp;&nbsp; www &nbsp; @
-                                </div>
-                            </div>
-
-                            <!-- Step 2 -->
-                            <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 14px; border-radius: 8px;">
-                                <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; color: #3b82f6; margin-bottom: 6px;"><i class="fas fa-sliders"></i> Step 2: Hosting Control Panel</h4>
-                                <table style="width: 100%; font-size: 0.8rem; border-collapse: collapse; color: #e2e8f0;">
-                                    <tr><td style="padding: 3px 0; color: #94a3b8; width: 100px;">URL:</td><td><a href="${data.controlPanel}" target="_blank" style="color: #38bdf8; text-decoration: none;">${data.controlPanel}</a></td></tr>
-                                    <tr><td style="padding: 3px 0; color: #94a3b8;">Username:</td><td style="font-weight: 600; color: #38bdf8;">${data.username}</td></tr>
-                                    <tr><td style="padding: 3px 0; color: #94a3b8;">Password:</td><td style="font-family: monospace; color: #f43f5e;">${data.password}</td></tr>
-                                </table>
-                            </div>
-
-                            <!-- Step 3 (Conditional) -->
-                            <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 14px; border-radius: 8px; ${data.serviceType === 'email-only' ? 'display: none;' : ''}">
-                                <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; color: #3b82f6; margin-bottom: 6px;"><i class="fas fa-database"></i> Step 3: MySQL Database</h4>
-                                <table style="width: 100%; font-size: 0.8rem; border-collapse: collapse; color: #e2e8f0;">
-                                    <tr><td style="padding: 3px 0; color: #94a3b8; width: 100px;">Database:</td><td style="font-weight: 600;">${data.dbName}</td></tr>
-                                    <tr><td style="padding: 3px 0; color: #94a3b8;">DB User:</td><td style="font-weight: 600;">${data.dbUser}</td></tr>
-                                    <tr><td style="padding: 3px 0; color: #94a3b8;">DB Password:</td><td style="font-family: monospace; color: #f43f5e;">${data.dbPassword}</td></tr>
-                                </table>
-                            </div>
-
-                            <!-- Step 4 -->
-                            <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 14px; border-radius: 8px;">
-                                <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 0.9rem; color: #3b82f6; margin-bottom: 6px;"><i class="fas fa-envelope"></i> Step ${data.serviceType === 'email-only' ? '3' : '4'}: Business Email & Webmail</h4>
-                                <table style="width: 100%; font-size: 0.8rem; border-collapse: collapse; color: #e2e8f0;">
-                                    <tr><td style="padding: 3px 0; color: #94a3b8; width: 100px;">Webmail URL:</td><td><a href="${data.webmail}" target="_blank" style="color: #38bdf8; text-decoration: none;">${data.webmail}</a></td></tr>
-                                    <tr><td style="padding: 3px 0; color: #94a3b8;">Email Address:</td><td style="font-weight: 600; color: #38bdf8;">${data.emailAccount}</td></tr>
-                                    <tr><td style="padding: 3px 0; color: #94a3b8;">Email Pass:</td><td style="font-family: monospace; color: #f43f5e;">${data.emailPassword}</td></tr>
-                                    ${data.serviceType === 'email-only' ? `
-                                    <tr><td style="padding: 3px 0; color: #94a3b8;">Mailbox Limit:</td><td style="font-weight: 600;">Max ${data.mailboxLimit} Accounts</td></tr>
-                                    <tr><td style="padding: 3px 0; color: #94a3b8;">Total Storage:</td><td style="font-weight: 600;">${data.storageQuota}</td></tr>
-                                    ` : ''}
-                                </table>
-                            </div>
+                        <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+                            <span style="color:#94a3b8;">Requested Plan</span>
+                            <span style="color:#f8fafc; font-weight:600;">${safePlan}</span>
                         </div>
-
-                        <button onclick="document.getElementById('successDetailsModal').remove()" class="btn" style="background: linear-gradient(135deg, #10b981, #059669); padding: 10px 20px; font-size: 0.9rem;">
-                            <i class="fas fa-check"></i> I have saved these credentials
-                        </button>
+                        <div style="display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+                            <span style="color:#94a3b8;">Email</span>
+                            <span style="color:#f8fafc;">${safeEmail}</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; padding:5px 0;">
+                            <span style="color:#94a3b8;">Status</span>
+                            <span style="color:#fbbf24; font-weight:600;">Awaiting Admin Approval</span>
+                        </div>
                     </div>
-                `;
-            }
+                    <p style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 18px;">
+                        Once approved, your secure account credentials will be sent to <strong style="color:#e2e8f0;">${safeEmail}</strong>. For urgent requests, contact <a href="mailto:info@laptertech.store" style="color:#38bdf8;">info@laptertech.store</a>.
+                    </p>
+                    <button id="closeSuccessModalBtn" class="btn" style="background: linear-gradient(135deg, #10b981, #059669); padding: 12px 24px; font-size: 0.9rem; width: 100%; border-radius: 8px; font-weight: 600;">
+                        <i class="fas fa-check" style="margin-right: 6px;"></i> Done
+                    </button>
+                </div>
+            `;
 
             document.body.appendChild(overlay);
+            document.getElementById('closeSuccessModalBtn')?.addEventListener('click', () => overlay.remove());
         }
 
-        // Form Submission
+        // Form Submission (Creates a pending approval request — NEVER auto-provisions)
         const accountForm = document.getElementById('accountForm');
         
-        accountForm?.addEventListener('submit', (e) => {
+        accountForm?.addEventListener('submit', async (e) => {
             e.preventDefault();
+            const honey = document.getElementById('accountHoney')?.value || '';
+            if (honey) return;
             
-            const fullName = document.getElementById('fullName').value;
-            const email = document.getElementById('accountEmail').value;
-            const password = document.getElementById('accountPassword').value;
+            const fullName = (document.getElementById('fullName')?.value || '').trim();
+            const email = (document.getElementById('accountEmail')?.value || '').trim();
+            const phone = (document.getElementById('accountPhone')?.value || '').trim();
             const hostingPlan = document.getElementById('hostingPlanSelect').value;
             const domainName = document.getElementById('domainName') ? document.getElementById('domainName').value.trim() : '';
             const dbProjectName = document.getElementById('dbProjectName') ? document.getElementById('dbProjectName').value.trim() : '';
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (fullName.length < 2 || !emailRegex.test(email)) {
+                alert('Please enter your full name and a valid email address.');
+                return;
+            }
             
             const isEmailOnly = hostingPlan === 'email-only';
             const isDatabase = hostingPlan === 'database';
@@ -2232,62 +2199,75 @@
                 'email-only': 'Business Email Only',
                 'database': 'Managed PostgreSQL 18 Cloud DB'
             };
+            const selectedPlanLabel = planNames[hostingPlan] || 'Managed PostgreSQL 18 Cloud DB';
 
             const submitBtn = accountForm.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
             
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Provisioning Server...';
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting Request...';
 
-            fetch("/api/register", {
-                method: "POST",
-                headers: { 
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    name: fullName,
-                    email: email,
-                    password: password,
-                    plan: planNames[hostingPlan] || 'Managed PostgreSQL 18 Cloud DB',
-                    domain: domainName,
-                    dbName: dbProjectName,
-                    serviceType: isDatabase ? 'database' : (isEmailOnly ? 'email-only' : 'web-hosting'),
-                    mailboxCount: parseInt(mCount, 10),
-                    mailboxStorage: parseInt(mStorage, 10)
-                })
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
+            try {
+                const res = await fetch("/api/register", {
+                    method: "POST",
+                    headers: { 
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _honey: honey,
+                        name: fullName,
+                        email: email,
+                        phone: phone,
+                        plan: selectedPlanLabel,
+                        domain: domainName,
+                        dbName: dbProjectName,
+                        serviceType: isDatabase ? 'database' : (isEmailOnly ? 'email-only' : 'web-hosting'),
+                        mailboxCount: parseInt(mCount, 10),
+                        mailboxStorage: parseInt(mStorage, 10)
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.success) {
                     accountForm.reset();
+                    updatePlanFields();
                     if (accountModal) accountModal.style.display = 'none';
                     document.body.style.overflow = 'auto';
-                    showSuccessModal(data, fullName, email);
+                    showSuccessModal(data, fullName, email, selectedPlanLabel);
                 } else {
-                    alert(`❌ Error: ${data.error || 'Failed to provision account.'}\nDetails: ${data.details || ''}`);
+                    alert(`Error: ${data.error || 'Failed to submit your request.'}`);
                 }
-            })
-            .catch(() => {
-                alert(`❌ Connection Error: Could not reach the server.`);
-            })
-            .finally(() => {
+            } catch (err) {
+                alert('Connection error: Could not reach the server. Please try again or contact info@laptertech.store.');
+            } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalText;
-            });
+            }
         });
         
-        // Domain Search
+        // Domain Search (honest request flow instead of random simulation)
         document.getElementById('searchDomain')?.addEventListener('click', () => {
             const domainInput = document.querySelector('.domain-search input');
-            const domain = domainInput.value.trim();
+            const domain = (domainInput?.value || '').trim().toLowerCase();
             
-            if (domain) {
-                const available = Math.random() > 0.3;
-                if (available) {
-                    alert(`🎉 ${domain} is available!\n\nPrice: $12.99/year\nRegister now with your hosting account!`);
-                } else {
-                    alert(`😔 ${domain} is already registered.\n\nTry these alternatives:\n- ${domain}.net\n- ${domain}.io\n- ${domain}app.com`);
-                }
+            if (!domain) {
+                alert('Please enter a domain name (e.g. mybusiness.com).');
+                return;
+            }
+            const domainRegex = /^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)+$/;
+            if (!domainRegex.test(domain)) {
+                alert('Please enter a valid domain name such as mybusiness.com.');
+                return;
+            }
+            if (document.getElementById('domainName')) {
+                document.getElementById('domainName').value = domain;
+            }
+            if (hostingPlanSelect) {
+                hostingPlanSelect.value = 'basic';
+                updatePlanFields();
+            }
+            if (accountModal) {
+                accountModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
             }
         });
         

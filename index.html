@@ -11,7 +11,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="LapterTech">
-    <link rel="apple-touch-icon" href="icon-192.jpg">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     
     <!-- Advanced Meta Tags -->
     <meta name="description" content="Lapter Technologies: Custom software development, mobile apps, web platforms, API integration, and MVP prototyping. Engineering the Future of Technology.">
@@ -28,8 +29,8 @@
         "@type": "Organization",
         "name": "LAPTER TECHNOLOGIES",
         "description": "Engineering the Future of Technology through custom software solutions",
-        "url": "https://laptertech.com",
-        "logo": "https://laptertech.com/logo.svg",
+        "url": "https://laptertech.store",
+        "logo": "https://laptertech.store/lapter-logo.png",
         "sameAs": [
             "https://linkedin.com/company/lapter-technologies",
             "https://twitter.com/laptertech"
@@ -164,17 +165,36 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px;
+            gap: 20px;
+            padding: 14px 20px;
         }
         
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
+            flex-shrink: 0;
             text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .logo-img,
+        .footer-logo-img {
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-logo-img {
+            height: 44px;
+            width: auto;
+            display: block;
+            object-fit: contain;
         }
         
         .logo-icon {
@@ -189,18 +209,29 @@
             font-weight: bold;
         }
         
+        .desktop-nav {
+            min-width: 0;
+        }
+
         .nav-links {
             display: flex;
-            gap: 30px;
+            align-items: center;
+            gap: 20px;
             list-style: none;
+            flex-wrap: nowrap;
         }
         
         .nav-links a {
             text-decoration: none;
             color: var(--dark-color);
             font-weight: 500;
+            font-size: 0.93rem;
             transition: var(--transition);
             position: relative;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
         
         .nav-links a::after {
@@ -271,7 +302,20 @@
         .nav-buttons {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 1180px) {
+            .nav-links {
+                gap: 14px;
+            }
+            .nav-links a {
+                font-size: 0.87rem;
+            }
+            .logo-img {
+                height: 34px;
+            }
         }
         
         .theme-toggle, .mobile-menu-btn {
@@ -991,34 +1035,54 @@
         }
         
         .partners-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
             margin-top: 40px;
-            align-items: center;
+            align-items: stretch;
         }
         
         .partner-logo {
             background: white;
-            padding: 25px;
+            color: #0f172a;
+            padding: 20px 24px;
             border-radius: var(--border-radius);
+            border: 1px solid rgba(15, 23, 42, 0.06);
             display: flex;
             align-items: center;
             justify-content: center;
-            height: 100px;
+            text-align: center;
+            flex: 0 1 200px;
+            min-width: 165px;
+            min-height: 88px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            line-height: 1.3;
             box-shadow: var(--shadow);
             transition: var(--transition);
+        }
+
+        [data-theme="dark"] .partner-logo {
+            background: rgba(30, 41, 59, 0.92);
+            color: #f8fafc;
+            border-color: rgba(148, 163, 184, 0.22);
         }
         
         .partner-logo:hover {
             transform: translateY(-5px);
             box-shadow: var(--shadow-lg);
+            border-color: rgba(37, 99, 235, 0.35);
         }
 
         a.partner-logo {
             text-decoration: none;
-            color: inherit;
+            color: #0f172a;
             font-weight: 700;
+        }
+
+        [data-theme="dark"] a.partner-logo {
+            color: #f8fafc;
         }
 
         .featured-partner-card {
@@ -2149,9 +2213,8 @@
     <!-- Header -->
     <header class="header">
         <div class="container nav-container">
-            <a href="#" class="logo">
-                <div class="logo-icon">LT</div>
-                LAPTER TECHNOLOGIES
+            <a href="#" class="logo" aria-label="Lapter Technologies Home">
+                <img src="lapter-logo.png" alt="Lapter Technologies" class="logo-img">
             </a>
             
             <nav class="desktop-nav">
@@ -2510,8 +2573,7 @@
                 <div class="featured-partner-body">
                     <span class="partner-badge">Official Partner</span>
                     <h3>We are glad to partner with ByCycle</h3>
-                    <p>We are glad to partner with <strong>ByCycle</strong> &mdash; a planning and collaboration tool for entrepreneurs.</p>
-                    <p>ByCycle helps small businesses to organize their teamwork in one place with calendar, tasks, chat and performance tracking.</p>
+                    <p>A planning and collaboration tool for entrepreneurs. <strong>ByCycle</strong> helps small businesses organize their teamwork in one place with calendar, tasks, chat and performance tracking.</p>
                     <div class="partner-features">
                         <span class="partner-chip">Calendar</span>
                         <span class="partner-chip">Tasks</span>
@@ -3122,31 +3184,33 @@
                 
                 <!-- Form Column -->
                 <div class="contact-form-card">
-                    <form id="contactForm">
+                    <form id="contactForm" novalidate>
+                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true">
                         <div class="contact-field-group">
                             <div>
                                 <label for="contactName" class="contact-label">Your Name</label>
-                                <input type="text" id="contactName" name="name" placeholder="John Doe" required>
+                                <input type="text" id="contactName" name="name" placeholder="John Doe" required minlength="2" maxlength="120">
                             </div>
                             <div>
                                 <label for="contactEmail" class="contact-label">Email Address</label>
-                                <input type="email" id="contactEmail" name="email" placeholder="john@example.com" required>
+                                <input type="email" id="contactEmail" name="email" placeholder="john@example.com" required maxlength="180">
                             </div>
                         </div>
                         
                         <div class="contact-input-wrapper">
                             <label for="contactSubject" class="contact-label">Subject</label>
-                            <input type="text" id="contactSubject" name="subject" placeholder="How can we help you?" required>
+                            <input type="text" id="contactSubject" name="subject" placeholder="How can we help you?" required minlength="3" maxlength="160">
                         </div>
                         
                         <div class="contact-input-wrapper">
                             <label for="contactMessage" class="contact-label">Your Message</label>
-                            <textarea id="contactMessage" name="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+                            <textarea id="contactMessage" name="message" rows="5" placeholder="Tell us about your project..." required minlength="10" maxlength="3000"></textarea>
                         </div>
                         
                         <button type="submit" class="btn" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;">
                             <i class="fas fa-paper-plane"></i> Send Message
                         </button>
+                        <p id="contactFormStatus" role="status" aria-live="polite" style="display:none; margin-top: 12px; font-size: 0.92rem; padding: 10px 14px; border-radius: 8px;"></p>
                     </form>
                 </div>
             </div>
@@ -3159,10 +3223,12 @@
             <div class="newsletter-container">
                 <h3 style="font-family: 'Space Grotesk', sans-serif; margin-bottom: 10px;">Subscribe to Our Newsletter</h3>
                 <p style="color: var(--gray-color);">Get the latest technology insights, whitepapers, and updates from Lapter Technologies delivered directly to your inbox.</p>
-                <form id="newsletterForm" class="newsletter-form-wrapper">
-                    <input type="email" placeholder="Enter your email address" required>
+                <form id="newsletterForm" class="newsletter-form-wrapper" novalidate>
+                    <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true">
+                    <input type="email" placeholder="Enter your email address" required maxlength="180">
                     <button type="submit" class="btn" style="white-space: nowrap;">Subscribe Now</button>
                 </form>
+                <p id="newsletterFormStatus" role="status" aria-live="polite" style="display:none; margin-top: 10px; font-size: 0.9rem;"></p>
             </div>
         </div>
     </section>
@@ -3173,8 +3239,7 @@
             <div class="footer-content">
                 <div>
                     <div class="footer-logo">
-                        <div class="logo-icon">LT</div>
-                        LAPTER TECHNOLOGIES
+                        <img src="lapter-logo.png" alt="Lapter Technologies" class="footer-logo-img">
                     </div>
                     <p>Engineering the Future of Technology through innovative software solutions and digital transformation.</p>
                     <div class="social-links">
@@ -3484,82 +3549,127 @@
         
         // Newsletter Form AJAX submission
         const newsletterForm = document.getElementById('newsletterForm');
-        newsletterForm?.addEventListener('submit', function(e) {
+        const newsletterStatus = document.getElementById('newsletterFormStatus');
+        newsletterForm?.addEventListener('submit', async function(e) {
             e.preventDefault();
+            const honey = this.querySelector('input[name="_honey"]')?.value || '';
+            if (honey) return;
+
             const emailInput = this.querySelector('input[type="email"]');
-            const email = emailInput.value;
+            const email = (emailInput?.value || '').trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                if (newsletterStatus) {
+                    newsletterStatus.style.display = 'block';
+                    newsletterStatus.style.color = '#ef4444';
+                    newsletterStatus.textContent = 'Please enter a valid email address.';
+                }
+                return;
+            }
+
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.textContent;
-            
             submitBtn.disabled = true;
             submitBtn.textContent = 'Subscribing...';
+            if (newsletterStatus) newsletterStatus.style.display = 'none';
             
-            fetch("https://formsubmit.co/ajax/84561253b0208cfa5a295d9bee25ff9d", {
-                method: "POST",
-                headers: { 
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    _subject: "New Newsletter Subscription",
-                    email: email
-                })
-            })
-            .then(res => {
-                alert(`Thank you for subscribing with ${email}! You'll receive our next newsletter.`);
+            try {
+                const res = await fetch("https://formsubmit.co/ajax/84561253b0208cfa5a295d9bee25ff9d", {
+                    method: "POST",
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: "New Newsletter Subscription",
+                        _template: "table",
+                        email: email
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || (data.success !== true && data.success !== 'true')) {
+                    throw new Error(data.message || 'Subscription could not be sent.');
+                }
+                if (newsletterStatus) {
+                    newsletterStatus.style.display = 'block';
+                    newsletterStatus.style.color = '#10b981';
+                    newsletterStatus.textContent = `Thank you for subscribing (${email})!`;
+                }
                 newsletterForm.reset();
-            })
-            .catch(() => {
-                alert("Thank you for subscribing! Your email has been registered.");
-                newsletterForm.reset();
-            })
-            .finally(() => {
+            } catch (err) {
+                if (newsletterStatus) {
+                    newsletterStatus.style.display = 'block';
+                    newsletterStatus.style.color = '#ef4444';
+                    newsletterStatus.textContent = 'Could not subscribe right now. Please try again or email info@laptertech.store.';
+                }
+            } finally {
                 submitBtn.disabled = false;
                 submitBtn.textContent = originalText;
-            });
+            }
         });
         
         // Contact Form AJAX submission
         const contactForm = document.getElementById('contactForm');
-        contactForm?.addEventListener('submit', function(e) {
+        const contactStatus = document.getElementById('contactFormStatus');
+        contactForm?.addEventListener('submit', async function(e) {
             e.preventDefault();
+            const honey = this.querySelector('input[name="_honey"]')?.value || '';
+            if (honey) return;
+
+            const name = (document.getElementById('contactName')?.value || '').trim();
+            const email = (document.getElementById('contactEmail')?.value || '').trim();
+            const subject = (document.getElementById('contactSubject')?.value || '').trim();
+            const message = (document.getElementById('contactMessage')?.value || '').trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            const showContactStatus = (text, isError) => {
+                if (!contactStatus) return;
+                contactStatus.style.display = 'block';
+                contactStatus.style.background = isError ? 'rgba(239,68,68,0.12)' : 'rgba(16,185,129,0.12)';
+                contactStatus.style.color = isError ? '#b91c1c' : '#047857';
+                contactStatus.style.border = isError ? '1px solid rgba(239,68,68,0.3)' : '1px solid rgba(16,185,129,0.3)';
+                contactStatus.textContent = text;
+            };
+
+            if (name.length < 2 || !emailRegex.test(email) || subject.length < 3 || message.length < 10) {
+                showContactStatus('Please fill in your name, a valid email address, a subject, and a message (at least 10 characters).', true);
+                return;
+            }
+
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
-            
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            if (contactStatus) contactStatus.style.display = 'none';
             
-            const name = document.getElementById('contactName').value;
-            const email = document.getElementById('contactEmail').value;
-            const subject = document.getElementById('contactSubject').value;
-            const message = document.getElementById('contactMessage').value;
-            
-            fetch("https://formsubmit.co/ajax/84561253b0208cfa5a295d9bee25ff9d", {
-                method: "POST",
-                headers: { 
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    _subject: `Contact Form Submission: ${subject}`,
-                    name: name,
-                    email: email,
-                    subject: subject,
-                    message: message
-                })
-            })
-            .then(res => {
-                alert('Thank you for your inquiry! We will contact you within 24 hours.');
+            try {
+                const res = await fetch("https://formsubmit.co/ajax/84561253b0208cfa5a295d9bee25ff9d", {
+                    method: "POST",
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: `Contact Form Submission: ${subject}`,
+                        _template: "table",
+                        name: name,
+                        email: email,
+                        subject: subject,
+                        message: message
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok || (data.success !== true && data.success !== 'true')) {
+                    throw new Error(data.message || 'Message failed to send.');
+                }
+                showContactStatus('Thank you for your inquiry! We will review it and reply within 24 hours.', false);
                 contactForm.reset();
-            })
-            .catch(() => {
-                alert('Thank you for your message! It has been successfully sent.');
-                contactForm.reset();
-            })
-            .finally(() => {
+            } catch (err) {
+                showContactStatus('We could not send your message right now. Please try again or email info@laptertech.store directly.', true);
+            } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalText;
-            });
+            }
         });
 
         // Portfolio Filtering Logic
@@ -3618,15 +3728,7 @@
             });
         });
         
-        // Initialize partner logos with images (in real implementation)
-        const partnerLogos = document.querySelectorAll('.partner-logo');
-        const partnerCompanies = ['TechCorp', 'InnovateLabs', 'DigitalFirst', 'CloudSystems', 'FutureTech', 'StartupHub'];
-        
-        partnerLogos.forEach((logo, index) => {
-            // In real implementation, you would use actual logo images
-            // For now, we'll keep the text version
-            logo.textContent = partnerCompanies[index];
-        });
+        // Partner logos are rendered directly from the verified HTML markup above.
 
         // Unregister service workers and clear cache to ensure real-time loading
         if ('serviceWorker' in navigator) {
