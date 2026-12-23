@@ -1014,6 +1014,91 @@
             transform: translateY(-5px);
             box-shadow: var(--shadow-lg);
         }
+
+        a.partner-logo {
+            text-decoration: none;
+            color: inherit;
+            font-weight: 700;
+        }
+
+        .featured-partner-card {
+            margin-top: 36px;
+            background: var(--light-color);
+            border: 1px solid rgba(37, 99, 235, 0.22);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        [data-theme="dark"] .featured-partner-card {
+            background: rgba(30, 41, 59, 0.92);
+            border-color: rgba(96, 165, 250, 0.35);
+        }
+
+        .featured-partner-body {
+            flex: 1 1 420px;
+        }
+
+        .partner-badge {
+            display: inline-block;
+            background: rgba(37, 99, 235, 0.12);
+            color: var(--primary-color);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .featured-partner-body h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        [data-theme="dark"] .featured-partner-body h3 {
+            color: #f8fafc;
+        }
+
+        .featured-partner-body p {
+            margin-bottom: 14px;
+            line-height: 1.65;
+            opacity: 0.9;
+        }
+
+        .partner-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .partner-chip {
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(37, 99, 235, 0.09);
+            color: var(--primary-color);
+        }
+
+        .featured-partner-cta {
+            flex-shrink: 0;
+        }
+
+        .featured-partner-cta .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
         
         /* Projects Showcase */
         .projects-grid {
@@ -2412,12 +2497,33 @@
             </div>
             
             <div class="partners-grid">
+                <a class="partner-logo" href="https://bycycle.io" target="_blank" rel="noopener noreferrer">ByCycle</a>
                 <div class="partner-logo">TamuWeb</div>
                 <div class="partner-logo">Flamia</div>
                 <div class="partner-logo">Hostel Connect</div>
                 <div class="partner-logo">Green Field Sec. School</div>
                 <div class="partner-logo">FutureTech</div>
                 <div class="partner-logo">StartupHub</div>
+            </div>
+
+            <div class="featured-partner-card">
+                <div class="featured-partner-body">
+                    <span class="partner-badge">Official Partner</span>
+                    <h3>We are glad to partner with ByCycle</h3>
+                    <p>We are glad to partner with <strong>ByCycle</strong> &mdash; a planning and collaboration tool for entrepreneurs.</p>
+                    <p>ByCycle helps small businesses to organize their teamwork in one place with calendar, tasks, chat and performance tracking.</p>
+                    <div class="partner-features">
+                        <span class="partner-chip">Calendar</span>
+                        <span class="partner-chip">Tasks</span>
+                        <span class="partner-chip">Chat</span>
+                        <span class="partner-chip">Performance Tracking</span>
+                    </div>
+                </div>
+                <div class="featured-partner-cta">
+                    <a href="https://bycycle.io" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        Learn More at bycycle.io &rarr;
+                    </a>
+                </div>
             </div>
         </div>
     </section>
